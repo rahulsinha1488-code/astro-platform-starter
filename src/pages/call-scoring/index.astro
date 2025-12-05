@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Markdown from '../../components/Markdown.astro';
+import CallScoringDashboard from './_components/CallScoringDashboard.tsx';
+
+const explainer = `
+Modern QA teams need the scoring layer to be as close to the customer conversation as possible. 
+Netlify's platform primitives make that easy:
+
+1. **Edge Functions** stream transcripts the moment a call ends and score the conversation before the user leaves the CDN edge.
+2. **Netlify Functions + Blobs** persist structured scorecards, audio references, and highlights cheaply and in-region.
+3. **Cache Tags & SWR** keep this dashboard fast even while on-demand revalidation refreshes just the tiles that changed.
+
+Below is a reference dashboard using those ideas. The UI fetches from a Netlify Function (\`/api/call-scores\`) so the same code can run in production without rewrites.
+`;
+---
+
+<Layout title="Call Scoring">
+    <h1 class="mb-8">Call Scoring on Netlify</h1>
+    <Markdown content={explainer} class="mb-10 text-lg" />
+    <CallScoringDashboard client:load />
+</Layout>
